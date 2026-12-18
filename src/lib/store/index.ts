@@ -422,6 +422,12 @@ let globalStore: StoreState = {
 
 // Sequential invoice counter
 let invoiceCounter = 100;
+let entitySequence = 0;
+
+function nextEntityId(prefix: string): string {
+  entitySequence += 1;
+  return `${prefix}-${Date.now()}-${entitySequence}`;
+}
 
 const BUSINESS_STORAGE_KEY = "sf_business_profile_v1";
 const OFFERINGS_STORAGE_KEY = "sf_offerings_catalog_v1";
@@ -495,7 +501,7 @@ export const store = {
 
   addSpot: (spotNumber: string, label?: string, zone?: string) => {
     const newSpot: Spot = {
-      id: `spot-${Date.now()}`,
+      id: nextEntityId("spot"),
       business_id: globalStore.currentBusiness.id,
       branch_id: globalStore.currentBranch.id,
       spot_number: spotNumber,
@@ -543,7 +549,7 @@ export const store = {
   addCategory: (name: string, description?: string) => {
     hydrateCatalogFromStorage();
     const newCat: Category = {
-      id: `cat-${Date.now()}`,
+      id: nextEntityId("cat"),
       business_id: globalStore.currentBusiness.id,
       name,
       description,
@@ -595,7 +601,7 @@ export const store = {
     hydrateCatalogFromStorage();
     const newOff: Offering = {
       ...data,
-      id: `off-${Date.now()}`,
+      id: nextEntityId("off"),
       business_id: globalStore.currentBusiness.id,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
@@ -651,7 +657,7 @@ export const store = {
       return existing;
     }
     const newSpecial: Special = {
-      id: `spec-${Date.now()}`,
+      id: nextEntityId("spec"),
       business_id: globalStore.currentBusiness.id,
       offering_id: offeringId,
       badge_text: badgeText,
@@ -673,7 +679,7 @@ export const store = {
     if (!visit) {
       const spot = globalStore.spots.find((s) => s.id === spotId);
       visit = {
-        id: `vis-${Date.now()}`,
+        id: nextEntityId("vis"),
         business_id: globalStore.currentBusiness.id,
         branch_id: globalStore.currentBranch.id,
         spot_id: spotId,
@@ -708,7 +714,7 @@ export const store = {
     note?: string
   ): Order => {
     const visit = globalStore.visits.find((v) => v.id === visitId);
-    const orderId = `ord-${Date.now()}`;
+    const orderId = nextEntityId("ord");
     const existingOrders = globalStore.orders.filter((o) => o.visit_id === visitId);
     const orderNumber = existingOrders.length + 1;
 
@@ -804,7 +810,7 @@ export const store = {
     const billNumber = `SF-${year}-${invoiceCounter.toString().padStart(5, "0")}`;
 
     const newBill: Bill = {
-      id: `bill-${Date.now()}`,
+      id: nextEntityId("bill"),
       business_id: biz.id,
       branch_id: globalStore.currentBranch.id,
       visit_id: visitId,
@@ -835,7 +841,7 @@ export const store = {
     if (!bill) throw new Error("Bill not found");
 
     const payment: Payment = {
-      id: `pay-${Date.now()}`,
+      id: nextEntityId("pay"),
       business_id: globalStore.currentBusiness.id,
       bill_id: billId,
       method,
