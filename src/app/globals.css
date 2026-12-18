@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: "Instrument Sans";
+    --font-serif: "Instrument Serif";
+    --font-luxury: "Cormorant Garamond";
+    --font-friendly: "Plus Jakarta Sans";
+    --font-mono: "JetBrains Mono";
+
+    /* Warm Paper & Deep Espresso Ink Ramp */
+    --background: 40 30% 95%;        /* #F7F4EE */
+    --foreground: 28 16% 11%;        /* #1F1B16 */
+    --card: 40 43% 98%;              /* #FDFBF7 */
+    --card-foreground: 28 16% 11%;
+    --popover: 40 43% 98%;
+    --popover-foreground: 28 16% 11%;
+    --primary: 28 16% 11%;           /* #1F1B16 */
+    --primary-foreground: 40 43% 98%;
+    --secondary: 37 25% 91%;         /* #EFE9DF */
+    --secondary-foreground: 28 16% 11%;
+    --muted: 37 25% 91%;             /* #EFE9DF */
+    --muted-foreground: 33 10% 39%;  /* #6D655B */
+    --accent: 37 25% 91%;
+    --accent-foreground: 28 16% 11%;
+    --brand: 16 68% 41%;             /* #B04520 Terracotta Copper */
+    --brand-foreground: 40 43% 98%;
+    --destructive: 0 72% 46%;        /* #CB2222 */
+    --destructive-foreground: 40 43% 98%;
+    --border: 28 16% 11% / 0.09;
+    --input: 28 16% 11% / 0.14;
+    --ring: 16 68% 41%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Warm Charcoal & Espresso Dark Ramp */
+    --background: 30 8% 9%;          /* #181715 */
+    --foreground: 38 25% 91%;        /* #EFE9DE */
+    --card: 30 8% 12%;               /* #201E1B */
+    --card-foreground: 38 25% 91%;
+    --popover: 30 8% 12%;
+    --popover-foreground: 38 25% 91%;
+    --primary: 38 25% 91%;
+    --primary-foreground: 30 8% 9%;
+    --secondary: 30 7% 16%;          /* #2A2824 */
+    --secondary-foreground: 38 25% 91%;
+    --muted: 30 7% 16%;
+    --muted-foreground: 34 8% 58%;   /* #9A938A */
+    --accent: 30 7% 16%;
+    --accent-foreground: 38 25% 91%;
+    --brand: 18 75% 56%;
+    --brand-foreground: 30 8% 9%;
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 38 25% 91%;
+    --border: 38 25% 91% / 0.09;
+    --input: 38 25% 91% / 0.14;
+    --ring: 18 75% 56%;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply antialiased selection:bg-brand/15 selection:text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px !important; /* Prevents auto-zoom on iOS Safari */
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
